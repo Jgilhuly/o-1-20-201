@@ -37,7 +37,7 @@ export function getWidgetOrder(): WidgetId[] {
     if (stored) {
       const parsed = JSON.parse(stored) as WidgetId[];
       // Validate that all default widgets are present
-      const validOrder = DEFAULT_WIDGET_ORDER.filter((id) => parsed.includes(id));
+      const validOrder = parsed.filter((id) => DEFAULT_WIDGET_ORDER.includes(id));
       const missing = DEFAULT_WIDGET_ORDER.filter((id) => !parsed.includes(id));
       return [...validOrder, ...missing];
     }

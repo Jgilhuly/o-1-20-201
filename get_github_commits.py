@@ -40,7 +40,7 @@ def get_commits_with_git():
     """Fallback to git log"""
     try:
         cmd = ['git', 'log', '--since=1 week ago', '--pretty=format:%H|%an|%ad|%s', '--date=iso']
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True, cwd='/Users/jgilhuly/Documents/dev/daily/o-1-20-201')
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
         
         commits = []
         for line in result.stdout.strip().split('\n'):

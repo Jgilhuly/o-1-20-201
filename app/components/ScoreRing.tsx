@@ -13,7 +13,7 @@ export default function ScoreRing({
   maxScore = 100,
   size = 120,
   strokeWidth = 8,
-  color = "#00d4aa",
+  color,
 }: ScoreRingProps) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -25,7 +25,7 @@ export default function ScoreRing({
     return "#e74c3c";
   };
 
-  const statusColor = color || getStatusColor();
+  const statusColor = color ?? getStatusColor();
 
   return (
     <div className="relative inline-flex items-center justify-center">

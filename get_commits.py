@@ -25,8 +25,7 @@ try:
         git_result = subprocess.run(
             ['git', 'log', '--since=1 week ago', '--pretty=format:%H|%an|%ad|%s', '--date=iso'],
             capture_output=True,
-            text=True,
-            cwd='/Users/jgilhuly/Documents/dev/daily/o-1-20-201'
+            text=True
         )
         print(git_result.stdout)
         
